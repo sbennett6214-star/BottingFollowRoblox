@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Roblox Follow Bot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f172a;
+      color: #fff;
+    }
+    .container {
+      max-width: 400px;
+      margin: 80px auto;
+      background: #1e293b;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      padding: 32px 24px 24px 24px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.0rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .desc {
+      font-size: 1.08rem;
+      margin-bottom: 22px;
+      color: #cbd5e1;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      outline: none;
+      transition: background .2s;
+    }
+    input[type="text"]:focus {
+      background: #475569;
+    }
+    button {
+      width: 100%;
+      padding: 12px 0;
+      border-radius: 8px;
+      border: none;
+      background: #60a5fa;
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+      box-shadow: 0 2px 8px rgba(96,165,250,0.15);
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    .status {
+      margin-top: 18px;
+      font-size: 1rem;
+      min-height: 28px;
+      color: #f87171;
+      font-weight: 500;
+    }
+    .status.success {
+      color: #4ade80;
+    }
+    .footer {
+      margin-top: 28px;
+      font-size: 0.93rem;
+      color: #64748b;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .container {
+        margin: 32px 8px;
+        padding: 18px 8px 16px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Roblox Follow Bot</h1>
+    <div class="desc">
+      Enter your Roblox username below and receive free followers instantly!
+    </div>
+    <input type="text" id="username" placeholder="Roblox Username">
+    <button id="sendBtn">Send Followers</button>
+    <div id="status" class="status"></div>
+    <div class="footer">
+      Powered by <b>RBXBot</b> &copy; 2025
+    </div>
+  </div>
+  <script>
+    document.getElementById('sendBtn').onclick = function() {
+      var username = document.getElementById('username').value.trim();
+      var status = document.getElementById('status');
+      if (!username) {
+        status.textContent = 'Please enter a Roblox username.';
+        status.className = 'status';
+        return;
+      }
+      status.textContent = 'Processing...';
+      status.className = 'status';
+      // Simulate success or error (mock)
+      setTimeout(function() {
+        if (/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+          status.textContent = 'Success! Followers have been sent to "' + username + '".';
+          status.className = 'status success';
+        } else {
+          status.textContent = 'Invalid username. Please enter a valid Roblox username.';
+          status.className = 'status';
+        }
+      }, 1200);
+    };
+  </script>
+</body>
+</html>
